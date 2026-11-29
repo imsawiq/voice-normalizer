@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": [
+    "sawiq_"
+  ],
+  "contact": {
+    "sources": "https://github.com/imsawiq/voice-normalizer",
+    "issues": "https://github.com/imsawiq/voice-normalizer/issues"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "icon": "assets/voice-normalizer/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "org.sawiq.voicenormalizer.loader.VoiceNormalizerFabric"
+    ],
+    "voicechat": [
+      "org.sawiq.voicenormalizer.voice.svc.SimpleVoiceChatPlugin"
+    ]
+  },
+  "mixins": [
+    "voice-normalizer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  },
+  "suggests": {
+    "voicechat": "${voicechat}",
+    "plasmovoice": "${plasmovoice}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "eguicheck",
+  "version": "1",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["check.UiCheck"]
+  },
+  "depends": {
+    "voice-normalizer": "*"
+  }
+}

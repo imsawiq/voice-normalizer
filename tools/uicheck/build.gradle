@@ -1,0 +1,56 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.11'
+}
+
+// -Pvoice=plasmo runs against Plasmo Voice, Simple Voice Chat otherwise.
+def voice = findProperty('voice') ?: 'svc'
+// -Pcompanions=<folder> adds every jar in that folder, such as the voice
+// changer and Voice Translate, to check the menus with them side by side.
+def companions = findProperty('companions')
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.3"
+    implementation "net.fabricmc:fabric-loader:0.19.5"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.161.0+26.3"
+    // The jar under test, built first with build-all.bat or :26.3.x-fabric:buildAndCollect.
+    implementation fileTree("../../dist") { include "voice-normalizer-fabric-*+26.3.jar"; exclude "*-sources.jar" }
+    // Both on the compile path, since the driver names both menus; only one runs.
+    compileOnly "maven.modrinth:plasmo-voice:fabric-26.3-2.1.17"
+    compileOnly "maven.modrinth:simple-voice-chat:fabric-2.6.23+26.3"
+    if (voice == 'plasmo') {
+        runtimeOnly "maven.modrinth:plasmo-voice:fabric-26.3-2.1.17"
+    } else {
+        runtimeOnly "maven.modrinth:simple-voice-chat:fabric-2.6.23+26.3"
+    }
+    if (companions != null) {
+        implementation fileTree(companions) { include "*.jar"; exclude "*-sources.jar" }
+    }
+}
+
+loom {
+    runs {
+        client {
+            runDir = "build/run-${voice}"
+            environmentVariable 'VN_VOICE', voice
+            environmentVariable 'VN_LANG', (findProperty('lang') ?: 'ru_ru')
+            // -Psize=1600x900 for bigger screenshots, such as for a project page.
+            def size = findProperty('size')
+            if (size != null) {
+                def (width, height) = size.toString().tokenize('x')
+                programArgs '--width', width, '--height', height
+            }
+        }
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
