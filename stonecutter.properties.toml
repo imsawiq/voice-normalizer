@@ -66,3 +66,27 @@ deps.voicechat = "neoforge-2.6.23+26.3"
 deps.voicechat_compat = "[2.6.23,)"
 deps.plasmovoice = "neoforge-26.3-2.1.17"
 deps.plasmovoice_compat = "[2.1.17,)"
+
+["26.4.x"]
+mod.mc_releases = ["26.4"]
+
+[fabric."26.4.x"]
+mod.mc_compat = "~26.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.2+26.4"
+deps.voicechat = "fabric-2.6.27+26.4"
+deps.voicechat_compat = ">=2.6.27"
+deps.plasmovoice = "fabric-26.4-2.2.0-beta.4+3196df8"
+deps.plasmovoice_compat = ">=2.2.0-beta.4"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+# Plasmo Voice has no NeoForge build for 26.4 yet. The Plasmo hooks compile
+# against its 2.2 Fabric jar, whose classes are the same, and only load once a
+# NeoForge 26.4 build of Plasmo Voice exists.
+[neoforge."26.4.x"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.0.0-beta"
+deps.voicechat = "neoforge-2.6.27+26.4"
+deps.voicechat_compat = "[2.6.27,)"
+deps.plasmovoice = "fabric-26.4-2.2.0-beta.4+3196df8"
+deps.plasmovoice_compat = "[2.2.0-beta.4,)"

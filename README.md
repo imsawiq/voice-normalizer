@@ -32,7 +32,7 @@ Made for the moment everyone knows: you turn a quiet friend up, and a minute lat
 - **Simple Voice Chat** or **Plasmo Voice**, or both — at least one is required.
 - **Fabric API** — required only for Fabric builds.
 - **NeoForge** — required only for NeoForge builds.
-- Minecraft **26.1, 26.1.1, 26.1.2, 26.2 and 26.3**.
+- Minecraft **26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4**.
 
 ### 🎮 Getting started
 
@@ -80,7 +80,7 @@ Only the voices you hear are changed, on your computer. Your own voice reaches o
 - **Simple Voice Chat** или **Plasmo Voice**, или оба — нужен хотя бы один.
 - **Fabric API** — только для Fabric-сборок.
 - **NeoForge** — только для NeoForge-сборок.
-- Minecraft **26.1, 26.1.1, 26.1.2, 26.2 и 26.3**.
+- Minecraft **26.1, 26.1.1, 26.1.2, 26.2, 26.3 и 26.4**.
 
 ### 🎮 С чего начать
 

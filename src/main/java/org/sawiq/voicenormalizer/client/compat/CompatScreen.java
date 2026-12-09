@@ -20,13 +20,23 @@ public abstract class CompatScreen extends Screen {
         super(title);
     }
 
+    //? if >=26.4 {
     @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        GuiCanvas canvas = new GuiCanvas(graphics, this.font);
+        paintBehindWidgets(canvas);
+        super.extractRenderState(graphics);
+        paintAboveWidgets(canvas, graphics.mouseX(), graphics.mouseY());
+    }
+    //?} else {
+    /*@Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         GuiCanvas canvas = new GuiCanvas(graphics, this.font);
         paintBehindWidgets(canvas);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         paintAboveWidgets(canvas, mouseX, mouseY);
     }
+    *///?}
 
     @Override
     public boolean keyPressed(KeyEvent event) {

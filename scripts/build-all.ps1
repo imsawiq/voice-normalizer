@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Versions = @("26.1.x", "26.2.x", "26.3.x")
+$Versions = @("26.1.x", "26.2.x", "26.3.x", "26.4.x")
 $Loaders = @("fabric", "neoforge")
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $Dist = Join-Path $Root "dist"

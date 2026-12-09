@@ -3,6 +3,7 @@ package org.sawiq.voicenormalizer.client.ui;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.components.AbstractWidget;
+import org.sawiq.voicenormalizer.client.compat.WidgetVisibility;
 
 /**
  * Vertical scrolling for widgets placed at fixed positions.
@@ -96,13 +97,13 @@ final class ScrollPanel {
             boolean isInView = y >= this.top && y + widget.getHeight() <= this.bottom;
             if (!isInView && !entry.isHiddenByScroll) {
                 entry.isHiddenByScroll = true;
-                entry.wasVisible = widget.visible;
+                entry.wasVisible = WidgetVisibility.isVisible(widget);
                 entry.wasActive = widget.active;
-                widget.visible = false;
+                WidgetVisibility.setVisible(widget, false);
                 widget.active = false;
             } else if (isInView && entry.isHiddenByScroll) {
                 entry.isHiddenByScroll = false;
-                widget.visible = entry.wasVisible;
+                WidgetVisibility.setVisible(widget, entry.wasVisible);
                 widget.active = entry.wasActive;
             }
         }

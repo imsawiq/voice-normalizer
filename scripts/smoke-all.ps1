@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Versions = @("26.1.x", "26.2.x", "26.3.x")
+$Versions = @("26.1.x", "26.2.x", "26.3.x", "26.4.x")
 $Loaders = @("fabric", "neoforge")
 $Voices = @("svc", "plasmo")
 $Smoke = Join-Path $PSScriptRoot "smoke-version.ps1"
